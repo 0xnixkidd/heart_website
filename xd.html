@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Programmed Love - Сердце из текста</title>
+<style>
+    body {
+        margin: 0;
+        background-color: #000; /* Черный фон */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        perspective: 1000px;
+    }
+
+    .container {
+        position: relative;
+        width: 300px; /* Размер контейнера */
+        height: 300px;
+        transform-style: preserve-3d;
+        animation: heart-anim 4s infinite linear; /* Вращение */
+    }
+
+    .i_love_word {
+        color: #ffb3d9; /* Розовый цвет */
+        font-size: 1.2rem;
+        font-family: Arial, sans-serif;
+        position: absolute;
+        text-shadow: 0 0 10px #ffb3d9;
+        white-space: nowrap;
+    }
+
+    /* Анимация вращения */
+    @keyframes heart-anim {
+        0% { transform: rotateY(0deg) rotateX(0deg); }
+        100% { transform: rotateY(360deg) rotateX(360deg); }
+    }
+</style>
+</head>
+<body>
+
+    <div class="container" id="heart-container">
+        </div>
+
+    <script>
+        const container = document.getElementById('heart-container');
+        const wordsPerLoop = 50; // Количество слов в одном контуре
+
+        // Функция для расчета координат сердца
+        function getHeartPoint(t, scale) {
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+            return { x: x * scale, y: -y * scale };
+        }
+
+        function createHeart() {
+            // Создаем несколько контуров для объема
+            for (let j = 0; j < 5; j++) {
+                const zOffset = (j - 2) * 20; // Смещение по оси Z
+
+                for (let i = 0; i < wordsPerLoop; i++) {
+                    const t = (i / wordsPerLoop) * Math.PI * 2;
+                    const point = getHeartPoint(t, 10); // 10 - масштаб
+
+                    const span = document.createElement('span');
+                    span.className = 'i_love_word';
+                    span.innerText = 'I love you';
+                    
+                    // Позиционируем каждое слово
+                    span.style.left = `${point.x + 150}px`; // 150 - центр X
+                    span.style.top = `${point.y + 150}px`;  // 150 - центр Y
+                    
+                    // Добавляем 3D трансформацию
+                    span.style.transform = `translate3d(-50%, -50%, ${zOffset}px)`;
+                    
+                    container.appendChild(span);
+                }
+            }
+        }
+
+        createHeart();
+    </script>
+
+</body>
+</html>
